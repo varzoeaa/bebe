@@ -35,7 +35,9 @@ Hajrá.`,
 
         phase3Intro: `A harmadik próba egy 3D-s kaland.
         Keresd meg a mintát a testeken, és rakd őket jól össze.
-        Írd be amit találtál!`,
+        Írd be amit találtál!
+        
+        (A kirakóst a komód jobboldali rész 3. fiókjában találod.)`,
 
         phase4Intro: `A negyedik fázisban QR-kódokat kell találnod a lakásban.
     Mindegyik QR egy új találós kérdéshez vezet.
@@ -232,7 +234,6 @@ function setupEventListeners() {
     document.getElementById('phase2ReadyBtn').addEventListener('click', revealPhase2Instruction);
     document.getElementById('phase3Btn').addEventListener('click', () => validateAnswer(3));
     document.getElementById('phase4RiddleBtn').addEventListener('click', validateQrRiddleAnswer);
-    document.getElementById('phase4SkipBtn').addEventListener('click', skipQrForTesting);
     document.getElementById('phase4Btn').addEventListener('click', () => validateAnswer(4));
     document.getElementById('phase5Btn').addEventListener('click', () => validateAnswer(5));
     document.getElementById('phase6Btn').addEventListener('click', () => validateAnswer(6));
@@ -730,17 +731,6 @@ function validateQrRiddleAnswer() {
             button.disabled = false;
         }
     }, 500);
-}
-
-function skipQrForTesting() {
-    Object.keys(CONFIG.qrRiddles).forEach((key) => {
-        STATE.qrSolved[key] = true;
-    });
-
-    saveProgress();
-
-    window.history.replaceState({}, '', `${window.location.pathname}${window.location.hash || ''}`);
-    showPhase(STATE.currentPhase);
 }
 
 function displayFinal() {
