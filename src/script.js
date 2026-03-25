@@ -10,7 +10,7 @@ const CONFIG = {
         cube: '21',
         final: 'POCHITA',
         anagram: 'SZERETLEK',
-        imageRecognition: 'KEP',
+        imageRecognition: 'PRAISE THE BEBE',
     },
 
     // Text content for each phase
@@ -70,44 +70,43 @@ Az üzenet beolvasható.`,
         1: {
             question: 'Nem vagyok főfogás, mégis rám éhezel a legjobban.',
             answer: ['orál', 'szopás'],
-            letter: 'P',
+            letter: 'H',
             hint: 'térden állva, szájjal, nyelvvel.',
         },
         2: {
             question: 'Nem zuhany, mégis eláztatta Miattad a lepedőt.',
             answer: 'squirt',
-            letter: 'O',
+            letter: 'T',
             hint: 'Angolul van, és nem spriccel, hanem…',
         },
         3: {
             question: 'Nem vagyok nyaklánc mégis a nyakatokon végzem.',
             answer: 'póráz',
-            letter: 'C',
+            letter: 'P',
             hint: 'Nem vagy állat, mégis jól áll.',
         },
         4: {
             question: 'Láttam én már mindent, el is dugít gyakran az élet. Minden testnedved örömmel nyelem.',
             answer: 'zuhanyzó',
-            letter: 'H',
+            letter: 'A',
             hint: 'Nem csak mosakodásra használod, hanem másra is.',
         },
         5: {
             question: 'Itt nézed az arcom, miközben mondod, hogy ne nézzek félre.',
             answer: 'tükör',
-            letter: 'I',
+            letter: 'O',
             hint: 'Többször is szexeltünk már előtte.',
         },
         6: {
             question: 'Néha túl bő, néha túl szűk. Sokszor felesleges. Sajnos publikusan viseletes.',
             answer: 'nadrág',
-            letter: 'T',
+            letter: 'C',
             hint: 'Nem alsónadrág.',
         },
         7: {
             question: 'Ez az egyetlen ajándék, ami nem fér dobozba. Nincs benne papír, masni, csak az, hogy mekkorát fog baszni.',
-            answer: 'Ati',
-            answer: 'Én',
-            letter: 'A',
+            answer: ['Ati', 'Én'],
+            letter: 'I',
             hint: 'Az én bebém beceneve, ahogy én hívom.',
         },
     },
@@ -131,13 +130,11 @@ Az üzenet beolvasható.`,
         ],
         final: [
             'Nem számot keresel, hanem szót.',
-            'A végső válasz a korábbi elemekhez kapcsolódik.',
-            'A helyes végső szó: POCHITA.',
+            'Chainsaw Man',
         ],
         anagram: [
             'Ezek betűk.',
             'Van felesleges',
-            'A helyes szó: SZERETLEK.',
         ],
         imageRecognition: [
         ],
@@ -212,6 +209,9 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initializeApp() {
+    STATE.soundExperienceEnabled = STATE.musicEnabled;
+    initializeTypingSound();
+    initializeBackgroundMusic();
     updateMusicButton();
 }
 
@@ -722,8 +722,8 @@ function validateQrRiddleAnswer() {
             saveProgress();
             showFeedback(feedback, `✓ Helyes! A kapott betű: ${requestedRiddle.letter}`, 'success');
             setTimeout(() => {
-                const cleanUrl = `${window.location.pathname}${window.location.hash || ''}`;
-                window.location.assign(cleanUrl);
+                window.history.replaceState({}, '', `${window.location.pathname}${window.location.hash || ''}`);
+                showPhase(STATE.currentPhase);
             }, 900);
         } else {
             showFeedback(feedback, '✗ Helytelen válasz.', 'error');
@@ -739,8 +739,8 @@ function skipQrForTesting() {
 
     saveProgress();
 
-    const cleanUrl = `${window.location.pathname}${window.location.hash || ''}`;
-    window.location.assign(cleanUrl);
+    window.history.replaceState({}, '', `${window.location.pathname}${window.location.hash || ''}`);
+    showPhase(STATE.currentPhase);
 }
 
 function displayFinal() {
