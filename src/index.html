@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quest - Hidden Access</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="startGate" class="start-gate" role="dialog" aria-modal="true" aria-labelledby="startGateTitle">
+        <div class="start-gate-card">
+            <h2 id="startGateTitle" class="start-gate-title">Készen állsz?</h2>
+            <p class="start-gate-text">ha nem akkor is kezdünk ;)</p>
+            <div class="start-gate-actions">
+                <button id="startYesBtn" class="action-btn primary" type="button">IGEN</button>
+                <button id="startNoBtn" class="action-btn secondary" type="button">NEM</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">◆ SYSTEM ◆</div>
+            <div class="header-controls">
+                <button id="musicToggle" class="music-toggle" aria-label="Háttérzene kapcsolása" type="button">
+                    <span class="music-icon">♪</span>
+                </button>
+                <button id="resetBtn" class="reset-btn" aria-label="Haladás visszaállítása">Visszaállítás</button>
+            </div>
+        </header>
+
+        <div class="progress-indicator">
+            <div id="progressText" class="progress-text">FÁZIS 1 / 7</div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div id="systemNotice" class="system-notice hidden" aria-live="polite"></div>
+
+        <main class="content-area">
+            <!-- BEVEZETO -->
+            <section id="phase-intro" class="phase active">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <h1 class="phase-title">RENDSZER ELINDÍTVA</h1>
+                    </div>
+                    <div class="system-message" id="introMessage" aria-live="polite"></div>
+                    <div class="phase-actions">
+                        <button id="startBtn" class="action-btn primary" data-action="next">KÜLDETÉS INDÍTÁSA</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. FÁZIS: KERESZTREJTVÉNY -->
+            <section id="phase-1" class="phase">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <h2 class="phase-title">1. FÁZIS: ELSŐ TÖREDÉK</h2>
+                    </div>
+                    <div class="system-message" id="phase1Message" aria-live="polite"></div>
+                    <div class="phase-inputs">
+                        <input 
+                            type="text" 
+                            id="phase1Input" 
+                            class="answer-input" 
+                            placeholder="VÁLASZ" 
+                            maxlength="20"
+                            aria-label="Keresztrejtvény válasz"
+                        >
+                        <div id="phase1Feedback" class="feedback"></div>
+                    </div>
+                    <div class="phase-actions">
+                        <button id="phase1Btn" class="action-btn primary" data-action="validate-phase-1">VÁLASZ ELKÜLDÉSE</button>
+                        <button id="phase1HintBtn" class="action-btn secondary" type="button" data-action="hint-phase-1">HINT</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. FÁZIS: SZUDOKU -->
+            <section id="phase-2" class="phase">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <h2 class="phase-title">2. FÁZIS: MÁSODIK TÖREDÉK</h2>
+                    </div>
+                    <div class="system-message" id="phase2Message" aria-live="polite"></div>
+                    <div class="phase-actions phase2-ready-actions">
+                        <button id="phase2ReadyBtn" class="action-btn secondary" type="button">KÉSZEN VAGYOK</button>
+                    </div>
+                    <div class="system-message phase2-reveal hidden" id="phase2RevealMessage" aria-live="polite"></div>
+                    <div class="phase-inputs">
+                        <input 
+                            type="text" 
+                            id="phase2Input" 
+                            class="answer-input" 
+                            placeholder="VÁLASZ" 
+                            maxlength="4"
+                            inputmode="numeric"
+                            aria-label="Szudoku válasz"
+                        >
+                        <div id="phase2Feedback" class="feedback"></div>
+                    </div>
+                    <div class="phase-actions">
+                        <button id="phase2Btn" class="action-btn primary" data-action="validate-phase-2">VÁLASZ ELKÜLDÉSE</button>
+                        <button id="phase2HintBtn" class="action-btn secondary" type="button" data-action="hint-phase-2">HINT</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. FÁZIS: KOCKA/PIRAMIS -->
+            <section id="phase-3" class="phase">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <h2 class="phase-title">3. FÁZIS: HARMADIK TÖREDÉK</h2>
+                    </div>
+                    <div class="system-message" id="phase3Message" aria-live="polite"></div>
+                    <div class="phase-inputs">
+                        <input 
+                            type="text" 
+                            id="phase3Input" 
+                            class="answer-input" 
+                            placeholder="VÁLASZ" 
+                            maxlength="3"
+                            inputmode="numeric"
+                            aria-label="Kocka vagy piramis válasz"
+                        >
+                        <div id="phase3Feedback" class="feedback"></div>
+                    </div>
+                    <div class="phase-actions">
+                        <button id="phase3Btn" class="action-btn primary" data-action="validate-phase-3">VÁLASZ ELKÜLDÉSE</button>
+                        <button id="phase3HintBtn" class="action-btn secondary" type="button" data-action="hint-phase-3">HINT</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. FÁZIS: QR KÜLDETÉSEK -->
+            <section id="phase-4" class="phase">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <h2 class="phase-title">4. FÁZIS: QR KÜLDETÉSEK</h2>
+                    </div>
+                    <div class="system-message" id="phase4Message" aria-live="polite"></div>
+                    <div class="collected-fragments qr-progress-board">
+                        <div class="fragment-item">
+                            <span class="fragment-label">Megoldott QR-ek:</span>
+                            <span id="qrSolvedCount" class="fragment-value">0 / 7</span>
+                        </div>
+                        <div class="fragment-item qr-letters-row">
+                            <span class="fragment-label">Begyűjtött betűk:</span>
+                            <div id="qrLetters" class="qr-letter-slots" aria-live="polite"></div>
+                        </div>
+                        <div class="phase-actions">
+                            <button id="phase4SkipBtn" class="action-btn secondary" type="button">TESZT: PHASE 4 SKIP</button>
+                        </div>
+                    </div>
+
+                    <div id="phase4QrStatus" class="phase4-status"></div>
+
+                    <div id="phase4RiddlePanel" class="phase4-panel hidden">
+                        <div class="system-message phase4-riddle-text" id="phase4RiddleText" aria-live="polite"></div>
+                        <div class="phase-inputs">
+                            <input 
+                                type="text" 
+                                id="phase4RiddleInput" 
+                                class="answer-input" 
+                                placeholder="VÁLASZ" 
+                                maxlength="40"
+                                aria-label="QR találós kérdés válasz"
+                            >
+                            <div id="phase4RiddleFeedback" class="feedback"></div>
+                        </div>
+                        <div class="phase-actions">
+                            <button id="phase4RiddleBtn" class="action-btn primary" type="button">RIDDLE ELKÜLDÉSE</button>
+                            <button id="phase4HintBtn" class="action-btn secondary" type="button">HINT</button>
+                        </div>
+                    </div>
+
+                    <div id="phase4SolvedPanel" class="phase4-panel hidden">
+                        <div class="system-message phase4-solved-text" id="phase4SolvedText" aria-live="polite"></div>
+                    </div>
+
+                    <div id="phase4FinalPanel" class="phase4-panel hidden">
+                        <div class="system-message phase4-final-text" id="phase4FinalText" aria-live="polite"></div>
+                        <div class="phase-inputs">
+                        <input 
+                            type="text" 
+                            id="phase4Input" 
+                            class="answer-input" 
+                            placeholder="VÁLASZ" 
+                            maxlength="30"
+                            aria-label="QR küldetések végső megfejtése"
+                        >
+                        <div id="phase4Feedback" class="feedback"></div>
+                    </div>
+                    <div class="phase-actions">
+                            <button id="phase4Btn" class="action-btn primary" data-action="validate-phase-4">MEGFEJTÉS ELKÜLDÉSE</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. FÁZIS: BORÍTÉK ANAGRAM -->
+            <section id="phase-5" class="phase">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <h2 class="phase-title">5. FÁZIS: BORÍTÉK ANAGRAM</h2>
+                    </div>
+                    <div class="system-message" id="phase5Message" aria-live="polite"></div>
+                    <div class="phase-inputs">
+                        <input 
+                            type="text" 
+                            id="phase5Input" 
+                            class="answer-input" 
+                            placeholder="VÁLASZ" 
+                            maxlength="40"
+                            aria-label="Anagram megfejtés"
+                        >
+                        <div id="phase5Feedback" class="feedback"></div>
+                    </div>
+                    <div class="phase-actions">
+                        <button id="phase5Btn" class="action-btn primary" data-action="validate-phase-5">VÁLASZ ELKÜLDÉSE</button>
+                        <button id="phase5HintBtn" class="action-btn secondary" type="button" data-action="hint-phase-5">HINT</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. FÁZIS: KÉPFELISMERÉS -->
+            <section id="phase-6" class="phase">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <h2 class="phase-title">6. FÁZIS: KÉPFELISMERÉS</h2>
+                    </div>
+                    <div class="system-message" id="phase6Message" aria-live="polite"></div>
+                    <div class="phase-image-wrap">
+                        <img id="phase6Image" class="phase-recognition-image hidden" alt="Felismerendő kép">
+                        <div id="phase6ImagePlaceholder" class="phase-image-placeholder"></div>
+                    </div>
+                    <div class="phase-inputs">
+                        <input 
+                            type="text" 
+                            id="phase6Input" 
+                            class="answer-input" 
+                            placeholder="VÁLASZ" 
+                            maxlength="40"
+                            aria-label="Képfelismerés válasz"
+                        >
+                        <div id="phase6Feedback" class="feedback"></div>
+                    </div>
+                    <div class="phase-actions">
+                        <button id="phase6Btn" class="action-btn primary" data-action="validate-phase-6">VÁLASZ ELKÜLDÉSE</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. FÁZIS: VÉGSŐ FELFEDÉS -->
+            <section id="phase-final" class="phase">
+                <div class="phase-card success-card">
+                    <div class="phase-header">
+                        <h2 class="phase-title success-title">✓ 7. FÁZIS: HOZZÁFÉRÉS ENGEDÉLYEZVE</h2>
+                    </div>
+                    <div class="system-message" id="finalMessage" aria-live="polite"></div>
+                    <div class="envelope-reveal">
+                        <div class="envelope-icon">📮</div>
+                        <div id="envelopeText" class="envelope-text"></div>
+                    </div>
+                    <div class="final-closing" id="finalClosing"></div>
+                    <div class="phase-actions">
+                        <button id="restartBtn" class="action-btn secondary" data-action="restart">ÚJRAINDÍTÁS</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <div class="footer-text">SECURE COMMUNICATION v1.0</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <audio id="backgroundMusic" src="../assets/background-music.mp3" loop preload="auto" playsinline></audio>
+</body>
+</html>
